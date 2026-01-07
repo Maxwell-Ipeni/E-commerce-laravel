@@ -1,0 +1,54 @@
+{
+    "name": "e-commerce",
+    "version": "1.0.0",
+    "description": "Laravel E-commerce Windows Development Environment",
+    "main": "index.js",
+    "scripts": {
+        "start": "php artisan serve --host=127.0.0.1 --port=8080",
+        "dev": "npm run dev",
+        "build": "npm run build",
+        "setup": "composer install && npm install && php artisan key:generate",
+        "setup:dev": "composer install && npm install && php artisan key:generate && php artisan migrate:fresh --seed",
+        "test": "php artisan test",
+        "lint": "vendor/bin/pint --dirty",
+        "lint:fix": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse",
+        "quality": "npm run lint && npm run analyse && npm run test",
+        "queue": "php artisan queue:work",
+        "schedule": "php artisan schedule:work",
+        "clear": "php artisan config:clear && php artisan cache:clear && php artisan view:clear",
+        "fresh": "php artisan migrate:fresh --seed",
+        "optimize": "php artisan config:cache && php artisan route:cache && php artisan view:cache",
+        "serve:alt": "php artisan serve --host=127.0.0.1 --port=3000",
+        "serve:prod": "php artisan serve --host=0.0.0.0 --port=8000",
+        "windows:diagnose": "start-dev-server.bat",
+        "windows:setup": "start-dev-server.bat",
+        "windows:permissions": "icacls storage /grant Everyone:(OI)(CI)(F) && icacls bootstrap/cache /grant Everyone:(OI)(CI)(F)"
+    },
+    "devDependencies": {
+        "axios": "^1.1.2",
+        "laravel-vite-plugin": "^1.0",
+        "vite": "^5.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/your-username/e-commerce.git"
+    },
+    "keywords": [
+        "laravel",
+        "php",
+        "e-commerce",
+        "windows",
+        "vue",
+        "vite"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "bugs": {
+        "url": "https://github.com/your-username/e-commerce/issues"
+    },
+    "homepage": "https://github.com/your-username/e-commerce#readme"
+}
